@@ -3,7 +3,7 @@ session_start();
 require_once '../config.php';
 
 // Security check
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'staff' && $_SESSION['role'] !== 'admin')) {
     header("Location: ../index.php");
     exit;
 }
