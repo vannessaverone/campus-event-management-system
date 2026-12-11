@@ -15,7 +15,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = trim($_POST['username']);
     $email    = trim($_POST['email']);
     $password = $_POST['password'];
-    $role     = $_POST['role'];
+    // Only student and public accounts can sign up here.
+    // Staff and admin roles are given by an admin from the admin panel (Users > Edit),
+    // so a visitor cannot make themselves staff by editing the form.
+    $allowed_roles = ['student', 'public'];
+    $role = isset($_POST['role']) && in_array($_POST['role'], $allowed_roles, true)
+        ? $_POST['role']
+        : 'public';
     
     // Check if terms are agreed to
     if (!isset($_POST['terms'])) {
@@ -94,8 +100,6 @@ include '../includes/header.php';
                 <input type="radio" name="role" id="role_public" value="public">
                 <label for="role_public"><i class="fas fa-users"></i> Public</label>
 
-                <input type="radio" name="role" id="role_admin" value="staff">
-                <label for="role_admin"><i class="fas fa-user-shield"></i> Staff</label>
             </div>
 
             <div class="input-group">
