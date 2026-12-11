@@ -33,6 +33,7 @@ Individual project for **KK34703 Web Engineering** at Universiti Malaysia Sabah 
 - User input reaches the database through prepared statements (29 of them), integer casting or escaping, to block SQL injection
 - Reset tokens are random (`random_bytes`), stored only as SHA-256 hashes and expire after 30 minutes
 - Admin pages check the user's role on every request
+- Public sign-up only creates student or public accounts; the server rejects any other role, so staff access is granted only by an admin
 - Output escaped with `htmlspecialchars()`
 
 ## Database
@@ -66,7 +67,12 @@ Three tables, defined in [`cems.sql`](cems.sql):
 1. Install [XAMPP](https://www.apachefriends.org/) and start Apache and MySQL.
 2. Copy this folder to `htdocs/cems/Individual_BI23110283` (or change `$projectFolder` in `config.php`).
 3. Import `cems.sql` in phpMyAdmin. It creates the `cems` database and 3 sample events.
-4. Open `http://localhost/cems/Individual_BI23110283/` and sign up. Pick **Staff** to use the admin panel.
+4. Open `http://localhost/cems/Individual_BI23110283/` and sign up.
+5. To use the admin panel, promote your account in phpMyAdmin:
+   ```sql
+   UPDATE user SET role = 'staff' WHERE username = 'your_username';
+   ```
+   After that, staff can give other users the staff role from **Admin > Users > Edit**.
 
 Event images and logos are not included in this repository, so the pages show without them.
 
